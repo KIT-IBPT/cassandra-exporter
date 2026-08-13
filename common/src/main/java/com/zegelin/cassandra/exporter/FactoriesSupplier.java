@@ -26,8 +26,10 @@ import static com.zegelin.cassandra.exporter.CollectorFunctions.*;
 @SuppressWarnings("SameParameterValue")
 public class FactoriesSupplier implements Supplier<List<Factory>> {
 
+    private static final Set<TableMetricScope> NODE_SCOPE = Sets.immutableEnumSet(EnumSet.of(TableMetricScope.NODE));
     private static final Set<TableMetricScope> TABLE_SCOPE = Sets.immutableEnumSet(EnumSet.of(TableMetricScope.TABLE));
     private static final Set<TableMetricScope> KEYSPACE_NODE_SCOPE = Sets.immutableEnumSet(EnumSet.of(TableMetricScope.KEYSPACE, TableMetricScope.NODE));
+    private static final Set<TableMetricScope> KEYSPACE_TABLE_SCOPE = Sets.immutableEnumSet(EnumSet.of(TableMetricScope.KEYSPACE, TableMetricScope.TABLE));
 
     /**
      * A builder of {@see MBeanGroupMetricFamilyCollector.Factory}s
@@ -785,8 +787,8 @@ public class FactoriesSupplier implements Supplier<List<Factory>> {
             builder.addAll(tableMetricFactory(TABLE_SCOPE, functionalCollectorConstructor(counterAsCounter()), "DroppedMutations", "dropped_mutations_total", null));
             builder.addAll(tableMetricFactory(KEYSPACE_NODE_SCOPE, functionalCollectorConstructor(numericGaugeAsCounter()), "DroppedMutations", "dropped_mutations_total", null));
 
-            builder.addAll(tableMetricFactory(TABLE_SCOPE, functionalCollectorConstructor(counterAsCounter()), "SpeculativeRetries", "speculative_retries_total", null));
-            builder.addAll(tableMetricFactory(KEYSPACE_NODE_SCOPE, functionalCollectorConstructor(numericGaugeAsCounter()), "SpeculativeRetries", "speculative_retries_total", null));
+            builder.addAll(tableMetricFactory(KEYSPACE_TABLE_SCOPE, functionalCollectorConstructor(counterAsCounter()), "SpeculativeRetries", "speculative_retries_total", null));
+            builder.addAll(tableMetricFactory(NODE_SCOPE, functionalCollectorConstructor(numericGaugeAsCounter()), "SpeculativeRetries", "speculative_retries_total", null));
         }
 
 
