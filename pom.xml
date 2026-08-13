@@ -15,7 +15,7 @@
     </modules>
 
     <properties>
-        <version.cassandra.all>4.1.4</version.cassandra.all>
+        <version.cassandra.all>5.0.9</version.cassandra.all>
 
         <version.maven.release.plugin>2.5.3</version.maven.release.plugin>
         <version.maven.dependency.plugin>3.1.1</version.maven.dependency.plugin>
@@ -48,6 +48,12 @@
                         <artifactId>javax.inject</artifactId>
                     </exclusion>
                 </exclusions>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>1.22.1</version>
             </dependency>
 
             <dependency>

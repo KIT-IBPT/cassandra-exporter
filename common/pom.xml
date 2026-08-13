@@ -18,11 +18,16 @@
     </properties>
 
     <dependencies>
-        <!-- Bring in improved resource leak detection in netty for utests. See #46-->
+        <dependency>
+            <groupId>commons-codec</groupId>
+            <artifactId>commons-codec</artifactId>
+        </dependency>
+
+            <!-- Bring in improved resource leak detection in netty for utests. See #46-->
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-all</artifactId>
-            <version>4.1.58.Final</version>
+            <version>4.1.130.Final</version>
             <scope>provided</scope>
         </dependency>
 
